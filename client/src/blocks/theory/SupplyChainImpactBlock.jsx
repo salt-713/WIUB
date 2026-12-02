@@ -1,55 +1,88 @@
-const PILLARS = [
+import { motion } from "motion/react";
+import { Search, FileCheck2, Truck, BarChart2 } from "lucide-react";
+
+const STAGES = [
   {
-    number: "01",
-    title: "تقليص الوسطاء التقليديين",
-    description:
-      "تمكّن المنصات الرقمية المصانع والموردين من الوصول المباشر إلى التجار والمستوردين، مما يقلص الحلقات الوسيطة غير الضرورية ويحسن هوامش الربح.",
+    step: "01",
+    icon: Search,
+    title: "اكتشاف الموردين ومقارنة العروض",
+    traditional: "معارض تجارية محدودة، وسطاء متعددون، وصعوبة التحقق من القدرة الإنتاجية.",
+    digital: "فهرسة رقمية للمصانع، تصفية حسب الطاقة الإنتاجية والشهادات، وطلب عروض سريع (RFQ).",
   },
   {
-    number: "02",
-    title: "شفافية الأسعار والمواصفات (RFQ)",
-    description:
-      "تتيح طلبات عروض الأسعار الموحدة مقارنة العروض والقدرات الإنتاجية بسرعة بدلاً من الاعتماد على وسطاء محليين بمعلومات غير مكتملة.",
+    step: "02",
+    icon: FileCheck2,
+    title: "التعاقد، الفحص، وحوكمة السداد",
+    traditional: "اعتماد كبير على الثقة الشخصية أو شروط دفع جامدة مع صعوبة متابعة التنفيذ.",
+    digital: "تقارير فحص وتدقيق، شروط دفع مرحلية محمية، وتوثيق رقمي للمواصفات والجداول.",
   },
   {
-    number: "03",
-    title: "تكامل اللوجستيات والتمويل",
-    description:
-      "ربط عمليات التوريد بالشحن البحري والجوي، الفحص المسبق للجودة، وحلول الدفع الآمن يجعل سلسلة الإمداد أكثر مرونة وسرعة في الاستجابة.",
+    step: "03",
+    icon: Truck,
+    title: "الشحن الدولي والتخليص اللوجستي",
+    traditional: "تشتت التنسيق بين شركات النقل والوكلاء وصعوبة تتبع الشحنات عبر الحدود.",
+    digital: "ربط الشحن البحري/الجوي والتخليص الجمركي وتتبع حالة الشحنة في منصة موحدة.",
+  },
+  {
+    step: "04",
+    icon: BarChart2,
+    title: "المرونة وإدارة مخاطر الإمداد",
+    traditional: "بطء الاستجابة عند تعطل مورد أو ارتفاع تكاليف الشحن المفاجئ.",
+    digital: "تنويع مصادر التوريد بسرعة وتقدير التكلفة الواصلة والمخاطر قبل الالتزام المالي.",
   },
 ];
 
-export default function SupplyChainImpactBlock({ onNextPage }) {
+export default function SupplyChainImpactBlock() {
   return (
-    <section className="bg-slate-950 py-14 sm:py-20">
+    <section className="py-14 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
-          كيف تغيّر أسواق B2B سلاسل الإمداد؟
-        </h2>
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {PILLARS.map((item) => (
-            <article
-              key={item.number}
-              className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6"
-            >
-              <span className="text-2xl font-black text-amber-400">{item.number}</span>
-              <h3 className="mt-3 text-xl font-bold text-white">{item.title}</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-300">{item.description}</p>
-            </article>
-          ))}
+        <div className="max-w-3xl">
+          <span className="text-xs font-extrabold text-amber-400">أثر التحول الرقمي</span>
+          <h2 className="mt-2 text-2xl font-black text-white sm:text-4xl">
+            كيف تعيد منصات B2B تشكيل حلقات سلسلة الإمداد؟
+          </h2>
+          <p className="mt-2 text-sm leading-7 text-slate-300">
+            الانتقال من النمط التقليدي المجزأ إلى البنية الرقمية المتكاملة يرفع الشفافية ويقلل الاحتكاك التشغيلي عبر دورة الاستيراد الكاملة.
+          </p>
         </div>
 
-        <div className="mt-12 flex justify-center">
-          <button
-            type="button"
-            onClick={() => {
-              onNextPage("alibaba");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            className="cursor-pointer rounded-xl bg-amber-400 px-7 py-3.5 text-sm font-extrabold text-slate-950 transition hover:bg-amber-300 sm:text-base"
-          >
-            الانتقال إلى دراسة حالة: نموذج عمل علي بابا ←
-          </button>
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {STAGES.map((stage, idx) => {
+            const Icon = stage.icon;
+            return (
+              <motion.div
+                key={stage.step}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ delay: idx * 0.08 }}
+                whileHover={{ y: -4 }}
+                className="glass-panel rounded-2xl p-6"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="rounded-xl bg-amber-400/15 px-3 py-1 text-xs font-black text-amber-300">
+                    المرحلة {stage.step}
+                  </span>
+                  <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-2.5 text-amber-400">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                </div>
+
+                <h3 className="mt-4 text-lg font-extrabold text-white">{stage.title}</h3>
+
+                <div className="mt-4 space-y-3 text-xs leading-6 sm:text-sm">
+                  <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 text-slate-400">
+                    <span className="block font-bold text-slate-300">النموذج التقليدي:</span>
+                    {stage.traditional}
+                  </div>
+                  <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3.5 text-slate-200">
+                    <span className="block font-bold text-emerald-300">مع السوق الرقمي B2B:</span>
+                    {stage.digital}
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
