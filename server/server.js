@@ -19,7 +19,6 @@ app.use(express.json());
 
 app.use("/api", apiRoutes);
 
-// Serve Vite production build when deployed as a single Render Web Service
 app.use(express.static(clientDistPath));
 app.get("*", (_req, res) => {
   res.sendFile(path.join(clientDistPath, "index.html"));
