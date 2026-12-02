@@ -3,9 +3,9 @@ import ReferencesAndFeedbackBlock from "../blocks/swot/ReferencesAndFeedbackBloc
 
 export default function SwotAnalysisPage() {
   return (
-    <main>
+    <div>
       <SwotMatrixBlock />
       <ReferencesAndFeedbackBlock />
-    </main>
+    </div>
   );
 }
