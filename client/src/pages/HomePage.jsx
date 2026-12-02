@@ -1,15 +1,15 @@
 import HeroBlock from "../blocks/home/HeroBlock";
-import ProblemGoalBlock from "../blocks/home/ProblemGoalBlock";
 import AnimatedCountersBlock from "../blocks/home/AnimatedCountersBlock";
+import ProblemGoalBlock from "../blocks/home/ProblemGoalBlock";
 import NavigationCardsBlock from "../blocks/home/NavigationCardsBlock";
 
 export default function HomePage({ onNavigate }) {
   return (
-    <main>
-      <HeroBlock onStartResearch={() => onNavigate("theory")} />
-      <ProblemGoalBlock />
+    <div>
+      <HeroBlock onNavigate={onNavigate} />
       <AnimatedCountersBlock />
+      <ProblemGoalBlock />
       <NavigationCardsBlock onNavigate={onNavigate} />
-    </main>
+    </div>
   );
 }
