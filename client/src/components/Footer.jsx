@@ -8,6 +8,9 @@ export default function Footer({ onNavigate }) {
           <p className="text-sm font-extrabold text-white">
             حلقة بحث: دور الأسواق الرقمية B2B في تطوير سلاسل الإمداد (دراسة حالة Alibaba.com)
           </p>
+          <p className="mt-1.5 text-xs font-bold text-amber-400">
+          إعداد الطلاب: عبدالرحمن حسين , حنا حداد
+          </p>
           <p className="mt-1 text-xs text-slate-400">
             منصة تحليلية وتفاعلية مبنية بتقنيات React وTailwind CSS وNode.js وMongoDB.
           </p>
